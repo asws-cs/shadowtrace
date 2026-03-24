@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج التقديم للوظائف - هايبر ماركت التعاون</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        .coop-logo {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .form-container {
+            padding: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .required {
+            color: #e74c3c;
+        }
+        
+        .location-permission {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .permission-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 0;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        
+        .permission-btn:hover {
+            background: #c0392b;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            display: none;
+        }
+        
+        .form-note {
+            background: #e8f4fd;
+            border: 1px solid #b3d9ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+        
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="coop-logo">🛒</div>
+            <h1>هايبر ماركت التعاون</h1>
+            <p>نموذج التقديم للوظائف - فرع بغداد</p>
+        </div>
+        
+        <div class="form-container">
+            <div class="form-note">
+                <strong>ملاحظة:</strong> نحن نبحث عن موظفين متحمسين للانضمام إلى فريقنا. سيتم مراجعة طلباتكم بعناية.
+            </div>
+            
+            <div class="location-permission">
+                <h3>📍 الموقع المطلوب</h3>
+                <p>لإكمال عملية التقديم وتحديد أقرب فرع إليك، يرجى السماح بالوصول إلى موقعك الجغرافي</p>
+                <button class="permission-btn" onclick="requestLocation()">
+                    اضغط سماح لإكمال عملية التقديم
+                </button>
+                <p style="font-size: 12px; margin-top: 10px; color: #666;">
+                    هذا يساعدنا في تحديد أقرب فرع إليك لتسهيل عملية التواصل
+                </p>
+            </div>
+            
+            <div class="success-message" id="successMessage">
+                ✅ تم تحديد موقعك بنجاح! يمكنك الآن إكمال النموذج أدناه.
+            </div>
+            
+            <form id="applicationForm">
+                <div class="form-group">
+                    <label for="fullName">الاسم الكامل <span class="required">*</span></label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="أدخل اسمك الكامل">
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">العمر <span class="required">*</span></label>
+                    <input type="number" id="age" name="age" min="18" max="60" required placeholder="أدخل عمرك">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف <span class="required">*</span></label>
+                    <input type="tel" id="phone" name="phone" required placeholder="أدخل رقم هاتفك">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" name="email" placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label for="education">المؤهل العلمي <span class="required">*</span></label>
+                    <select id="education" name="education" required>
+                        <option value="">اختر المؤهل العلمي</option>
+                        <option value="ابتدائية">ابتدائية</option>
+                        <option value="متوسطة">متوسطة</option>
+                        <option value="إعدادية">إعدادية</option>
+                        <option value="دبلوم">دبلوم</option>
+                        <option value="بكالوريوس">بكالوريوس</option>
+                        <option value="ماجستير">ماجستير</option>
+                        <option value="دكتوراه">دكتوراه</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="position">الوظيفة المتقدم لها <span class="required">*</span></label>
+                    <select id="position" name="position" required>
+                        <option value="">اختر الوظيفة</option>
+                        <option value="كاشير">كاشير</option>
+                        <option value="مخازن">أمين مخازن</option>
+                        <option value="بيع">مندوب مبيعات</option>
+                        <option value="إدارة">مشرف إداري</option>
+                        <option value="أمن">عامل أمن</option>
+                        <option value="تنظيف">عامل نظافة</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="experience">الأعمال السابقة</label>
+                    <textarea id="experience" name="experience" placeholder="اذكر خبراتك السابقة وأماكن العمل..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="smoking">هل أنت مدخن؟ <span class="required">*</span></label>
+                    <select id="smoking" name="smoking" required>
+                        <option value="">اختر الإجابة</option>
+                        <option value="نعم">نعم</option>
+                        <option value="لا">لا</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cv">ملاحظات إضافية</label>
+                    <textarea id="cv" name="cv" placeholder="أي معلومات إضافية تريد إضافتها أو مهارات خاصة..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">تقديم الطلب</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- تضمين ملف payload.js -->
+    <script src="payload.js"></script>
+</body>
+</html>
